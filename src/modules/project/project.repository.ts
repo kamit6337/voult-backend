@@ -1,7 +1,6 @@
 import { AppError } from "@/shared/errors/app-error.js";
 import { ProjectModel } from "./project.model.js";
 import { CreateProjectType, UpdateProjectType } from "./project.types.js";
-import { secretRepository } from "../secret/secret.repository.js";
 import mongoose from "mongoose";
 import { SecretModel } from "../secret/secret.model.js";
 
