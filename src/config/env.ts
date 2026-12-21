@@ -42,6 +42,12 @@ const envSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string(),
 
   GOOGLE_REDIRECT_URL: z.url().endsWith("/api/v1/auth/google/callback"),
+
+  MY_GMAIL_ID: z.email(),
+
+  MY_GMAIL_PASSWORD: z.string().min(4),
+
+  CLIENT_URL: z.url(),
 });
 
 export const env = envSchema.parse(process.env);

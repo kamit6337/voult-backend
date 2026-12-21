@@ -35,7 +35,6 @@ const userSchema = new Schema<User>(
     password: {
       type: String,
       default: null,
-      lowercase: true,
     },
 
     role: {
@@ -65,6 +64,8 @@ const userSchema = new Schema<User>(
 );
 
 userSchema.pre("save", async function (this) {
+  if (!this.isModified("password")) return;
+
   if (this.password) {
     this.password = await hashPassword(this.password);
   }

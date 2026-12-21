@@ -1,8 +1,10 @@
 import { FastifyPluginAsync } from "fastify";
 import { authHandler } from "./auth.handler.js";
 import {
+  forgotPasswordMiddleware,
   loginMiddleware,
   logoutUserMiddleware,
+  newPasswordMiddleware,
   oauthSessionMiddleware,
   registerMiddleware,
   signInMiddleware,
@@ -19,6 +21,18 @@ export const authRoutes: FastifyPluginAsync = async function authRoutes(
   fastify.post("/sign-in", { schema: signInMiddleware }, authHandler.signin);
 
   fastify.post("/sign-up", { schema: signUpMiddleware }, authHandler.signup);
+
+  fastify.post(
+    "/forgot",
+    { schema: forgotPasswordMiddleware },
+    authHandler.forgotPassword,
+  );
+
+  fastify.post(
+    "/new-password",
+    { schema: newPasswordMiddleware },
+    authHandler.newPassword,
+  );
 
   // NEED TO SEND OTP TO EMAIL : NOT POSSIBLE YET
   fastify.post("/login", loginMiddleware, authHandler.login);

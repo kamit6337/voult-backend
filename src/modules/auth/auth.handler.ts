@@ -1,7 +1,9 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { authService } from "./auth.service.js";
 import {
+  ForgotPasswordRequestType,
   LoginRequestType,
+  NewPasswordRequestType,
   OAuthSessionRequestType,
   RegisterRequestType,
   SignInRequestType,
@@ -19,6 +21,38 @@ import { oauthCookie } from "./oauth/oauth.cookie.js";
 import { sessionService } from "./session.service.js";
 
 class AuthHandler {
+  async newPassword(
+    request: FastifyRequest<{
+      Body: NewPasswordRequestType;
+    }>,
+    reply: FastifyReply,
+  ) {
+    const { email, password, token } = request.body;
+
+    const response = await authService.newPassword(token, email, password);
+
+    return {
+      success: true,
+      message: response,
+    };
+  }
+
+  async forgotPassword(
+    request: FastifyRequest<{
+      Body: ForgotPasswordRequestType;
+    }>,
+    reply: FastifyReply,
+  ) {
+    const { email } = request.body;
+
+    const response = await authService.forgotPassword(email);
+
+    return {
+      success: true,
+      message: response,
+    };
+  }
+
   async signin(
     request: FastifyRequest<{
       Body: SignInRequestType;

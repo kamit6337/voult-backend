@@ -6,8 +6,28 @@ import {
   signInRequestSchema,
   verifyOTPRequestSchema,
   signUpRequestSchema,
+  forgotPasswordRequestSchema,
+  newPasswordRequestSchema,
 } from "./auth.request.js";
 import { authResponseSchema } from "./auth.response.js";
+
+export const newPasswordMiddleware: FastifySchema = {
+  tags: ["Authenticate"],
+  summary: "new-password",
+  body: newPasswordRequestSchema,
+  response: {
+    200: authResponseSchema,
+  },
+};
+
+export const forgotPasswordMiddleware: FastifySchema = {
+  tags: ["Authenticate"],
+  summary: "forgot-password",
+  body: forgotPasswordRequestSchema,
+  response: {
+    200: authResponseSchema,
+  },
+};
 
 export const signInMiddleware: FastifySchema = {
   tags: ["Authenticate"],

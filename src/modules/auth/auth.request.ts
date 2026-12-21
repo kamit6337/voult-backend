@@ -1,5 +1,21 @@
 import z from "zod";
 
+export const newPasswordRequestSchema = z.object({
+  email: z.email(),
+  password: z.string().min(8),
+  token: z.string().min(8),
+});
+
+export type NewPasswordRequestType = z.infer<typeof newPasswordRequestSchema>;
+
+export const forgotPasswordRequestSchema = z.object({
+  email: z.email(),
+});
+
+export type ForgotPasswordRequestType = z.infer<
+  typeof forgotPasswordRequestSchema
+>;
+
 export const signInRequestSchema = z.object({
   email: z.email(),
   password: z.string().min(8),

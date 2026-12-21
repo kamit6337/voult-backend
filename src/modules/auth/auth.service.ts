@@ -12,31 +12,92 @@ import { comparePassword, hashPassword } from "@/shared/utils/bcrypt.js";
 import { VerifyOTPServiceType } from "./auth.types.js";
 import { authRepository } from "./auth.repository.js";
 import { sessionService } from "./session.service.js";
+import { decrypt, encrypt } from "@/shared/utils/encrypt.js";
+import { env } from "@/config/env.js";
+import { htmlTemplate } from "@/config/html_template.js";
+import { sendEmail } from "@/config/email.js";
 
 type AuthHeader = {
   ipAddress: string | undefined;
   userAgent: string | undefined;
 };
 
-export class AuthService {
-  async signin(body: SignInRequestType & AuthHeader) {
-    const findUser = await userRepository.findByEmail(body.email);
+type Token_Forgot_Password = {
+  id: string;
+  email: string;
+  iat: number;
+  exp: number;
+};
 
-    if (!findUser) {
-      throw new AppError(404, "Sign Up first.");
+export class AuthService {
+  async newPassword(token: string, email: string, password: string) {
+    const decryptObj = decrypt<Token_Forgot_Password>(token);
+
+    if (Date.now() > decryptObj.exp) {
+      throw new AppError(403, "Expired. Please try again");
+    }
+
+    if (email !== decryptObj.email) {
+      throw new AppError(403, "Invalid Data. Please try again");
+    }
+
+    const user = await userRepository.findById(decryptObj.id);
+
+    if (!user) {
+      throw new AppError(403, "Invalid Id. Please try again");
+    }
+
+    user.password = password;
+
+    await user.save();
+
+    return "Successfully updated password";
+  }
+
+  async forgotPassword(email: string) {
+    const user = await userRepository.findByEmail(email);
+
+    if (!user) {
+      throw new AppError(401, "Invalid email or password");
+    }
+
+    const now = Date.now();
+
+    // MARK: GENERATE TOKEN BASED ON USER ID AND ITS EMAIL
+    const token = encrypt<Token_Forgot_Password>({
+      id: user._id.toString(),
+      email: user.email,
+      iat: now,
+      exp: now + 15 * 60 * 1000, // 15 minutes
+    });
+
+    const otpUrl = `${env.CLIENT_URL}/createNewPassword?token=${token}&email=${email}`;
+
+    const template = await htmlTemplate.otp(otpUrl);
+
+    await sendEmail(user.email, template);
+
+    return "Successfully send link to Email";
+  }
+
+  async signin(body: SignInRequestType & AuthHeader) {
+    const user = await userRepository.findByEmail(body.email);
+
+    if (!user || !user.password) {
+      throw new AppError(401, "Invalid email or password");
     }
 
     const isVerifyPassword = await comparePassword(
       body.password,
-      findUser.password || "",
+      user.password,
     );
 
     if (!isVerifyPassword) throw new AppError(404, "Wrong password provided");
 
     // CREATE SESSION UPON VERIFY LOGIN
     const result = await sessionService.accessAndRefreshToken({
-      email: findUser.email,
-      userId: findUser._id,
+      email: user.email,
+      userId: user._id,
       ipAddress: body.ipAddress,
       userAgent: body.userAgent,
     });
@@ -46,6 +107,7 @@ export class AuthService {
 
   async signup(body: SignUpRequestType & AuthHeader) {
     console.log("BODY", body);
+
     const findUser = await userRepository.findByEmail(body.email);
 
     if (findUser) {

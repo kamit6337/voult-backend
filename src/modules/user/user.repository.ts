@@ -7,7 +7,7 @@ class UserRepository {
     return UserModel.findOne({
       email,
       deletedAt: null,
-    });
+    }).select("+password");
   }
 
   async create(data: CreateUserRepoType, session?: ClientSession) {
