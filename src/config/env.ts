@@ -46,8 +46,6 @@ const envSchema = z.object({
   MY_GMAIL_ID: z.email(),
 
   MY_GMAIL_PASSWORD: z.string().min(4),
-
-  CLIENT_URL: z.url(),
 });
 
 export const env = envSchema.parse(process.env);

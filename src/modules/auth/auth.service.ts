@@ -71,7 +71,7 @@ export class AuthService {
       exp: now + 15 * 60 * 1000, // 15 minutes
     });
 
-    const otpUrl = `${env.CLIENT_URL}/createNewPassword?token=${token}&email=${email}`;
+    const otpUrl = `${env.CORS_ORIGIN}/createNewPassword?token=${token}&email=${email}`;
 
     const template = await htmlTemplate.otp(otpUrl);
 
