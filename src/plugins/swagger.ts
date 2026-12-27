@@ -2,7 +2,7 @@ import fp from "fastify-plugin";
 
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
-import { jsonSchemaTransform } from "@/shared/validation/zod.js";
+import { jsonSchemaTransform } from "@/config/zod.js";
 
 export default fp(async (fastify) => {
   await fastify.register(swagger, {

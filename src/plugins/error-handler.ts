@@ -1,5 +1,5 @@
 import { env } from "@/config/env.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import fp from "fastify-plugin";
 
 export default fp(async (fastify) => {

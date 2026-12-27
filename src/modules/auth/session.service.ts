@@ -1,6 +1,6 @@
 import generateCryptoString from "@/utils/generateCryptoString.js";
 import { CreateUserRepoType } from "../user/user.types.js";
-import { comparePassword, hashPassword } from "@/shared/utils/bcrypt.js";
+import { comparePassword, hashPassword } from "@/config/bcrypt.js";
 import { authRepository } from "./auth.repository.js";
 import {
   AccessTokenObjType,
@@ -11,9 +11,9 @@ import {
 import { createSessionId } from "./auth.model.js";
 import ms from "ms";
 import { env } from "@/config/env.js";
-import { jwtEncrypt } from "@/shared/utils/jwtEncrypt.js";
-import { encrypt } from "@/shared/utils/encrypt.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { jwtEncrypt } from "@/config/jwtEncrypt.js";
+import { encrypt } from "@/config/encrypt.js";
+import { AppError } from "@/config/app-error.js";
 import mongoose from "mongoose";
 
 class SessionService {

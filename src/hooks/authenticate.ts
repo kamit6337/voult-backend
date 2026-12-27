@@ -5,8 +5,8 @@ import {
   RefreshTokenObjType,
 } from "@/modules/auth/auth.types.js";
 import { sessionService } from "@/modules/auth/session.service.js";
-import { decrypt } from "@/shared/utils/encrypt.js";
-import { jwtEncrypt } from "@/shared/utils/jwtEncrypt.js";
+import { decrypt } from "@/config/encrypt.js";
+import { jwtEncrypt } from "@/config/jwtEncrypt.js";
 import { FastifyReply, FastifyRequest } from "fastify";
 
 export async function authenticate(

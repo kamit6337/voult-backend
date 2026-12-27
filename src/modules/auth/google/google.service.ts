@@ -1,7 +1,7 @@
 import { env } from "@/config/env.js";
 import { OAuth2Client, TokenPayload } from "google-auth-library";
 import { oauthRepository } from "../oauth/oauth.repository.js";
-import { jwtEncrypt } from "@/shared/utils/jwtEncrypt.js";
+import { jwtEncrypt } from "@/config/jwtEncrypt.js";
 import { userRepository } from "@/modules/user/user.repository.js";
 
 class GoogleService {

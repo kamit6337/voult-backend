@@ -1,6 +1,6 @@
 import nodemailer, { SendMailOptions } from "nodemailer";
 import { env } from "./env.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 
 // Set up nodemailer transporter
 const transporter = nodemailer.createTransport({

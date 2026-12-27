@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { userRepository } from "../user/user.repository.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import {
   LoginRequestType,
   RegisterRequestType,
@@ -8,14 +8,15 @@ import {
   SignUpRequestType,
 } from "./auth.request.js";
 import { generateOtp } from "@/utils/generateOtp.js";
-import { comparePassword, hashPassword } from "@/shared/utils/bcrypt.js";
+import { comparePassword, hashPassword } from "@/config/bcrypt.js";
 import { VerifyOTPServiceType } from "./auth.types.js";
 import { authRepository } from "./auth.repository.js";
 import { sessionService } from "./session.service.js";
-import { decrypt, encrypt } from "@/shared/utils/encrypt.js";
+import { decrypt, encrypt } from "@/config/encrypt.js";
 import { env } from "@/config/env.js";
 import { htmlTemplate } from "@/config/html_template.js";
 import { sendEmail } from "@/config/email.js";
+import { hashToken } from "@/config/token.js";
 
 type AuthHeader = {
   ipAddress: string | undefined;
@@ -33,7 +34,9 @@ export class AuthService {
   async newPassword(token: string, email: string, password: string) {
     const decryptObj = decrypt<Token_Forgot_Password>(token);
 
-    if (Date.now() > decryptObj.exp) {
+    const now = Date.now();
+
+    if (now > decryptObj.exp) {
       throw new AppError(403, "Expired. Please try again");
     }
 
@@ -41,15 +44,14 @@ export class AuthService {
       throw new AppError(403, "Invalid Data. Please try again");
     }
 
-    const user = await userRepository.findById(decryptObj.id);
+    const tokenHash = hashToken(token);
 
-    if (!user) {
-      throw new AppError(403, "Invalid Id. Please try again");
-    }
-
-    user.password = password;
-
-    await user.save();
+    await userRepository.savePasswordAndDeleteToken(
+      decryptObj.id,
+      decryptObj.email,
+      password,
+      tokenHash,
+    );
 
     return "Successfully updated password";
   }
@@ -71,9 +73,24 @@ export class AuthService {
       exp: now + 15 * 60 * 1000, // 15 minutes
     });
 
-    const otpUrl = `${env.CORS_ORIGIN}/createNewPassword?token=${token}&email=${email}`;
+    // CREATE HASH TOKEN FROM GENERATED TOKEN AND SAVED INTO DB
+    const tokenHash = hashToken(token);
 
-    const template = await htmlTemplate.otp(otpUrl);
+    await userRepository.updatePasswordResetToken(
+      user._id.toString(),
+      tokenHash,
+      new Date(now + 15 * 60 * 1000),
+    );
+
+    // CREATE A LINK TO RESET PASSWORD
+    const otpUrl = new URL(`${env.CORS_ORIGIN}/createNewPassword`);
+
+    otpUrl.searchParams.set("token", token);
+    otpUrl.searchParams.set("email", user.email);
+
+    // const otpUrl = `${env.CORS_ORIGIN}/createNewPassword?token=${token}&email=${email}`;
+
+    const template = await htmlTemplate.otp(otpUrl.toString());
 
     await sendEmail(user.email, template);
 

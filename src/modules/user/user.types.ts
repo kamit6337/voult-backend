@@ -17,6 +17,9 @@ export interface User {
 
   deletedAt: Date | null;
 
+  passwordResetTokenHash: string;
+  passwordResetExpiresAt: Date;
+
   createdAt: Date;
   updatedAt: Date;
 }

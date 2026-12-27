@@ -12,9 +12,9 @@ import {
 } from "./auth.request.js";
 import { AUTH_HANDLER_ENCRYPT_TYPE } from "./auth.types.js";
 import { authCookie } from "./auth.cookie.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { env } from "@/config/env.js";
-import { jwtEncrypt } from "@/shared/utils/jwtEncrypt.js";
+import { jwtEncrypt } from "@/config/jwtEncrypt.js";
 import { OAuthEncryptionType } from "./oauth/oauth.types.js";
 import convertToMongoId from "@/utils/convertToMongoId.js";
 import { oauthCookie } from "./oauth/oauth.cookie.js";

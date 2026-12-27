@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 import { Secret } from "./secret.types.js";
 import { CursorZodSchemaType } from "./secret.zod.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { SecretModel } from "./secret.model.js";
-import { decryptSecretValue } from "@/shared/utils/decryptSecretValue.js";
+import { decryptSecretValue } from "@/utils/decryptSecretValue.js";
 import { toSecretResponse } from "./secret.mapper.js";
 import { GetSecretByPaginationResponseType } from "./secret.response.js";
 

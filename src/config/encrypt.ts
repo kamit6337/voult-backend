@@ -37,7 +37,7 @@ export function encrypt<T extends object | string>(
 
   const authTag = cipher.getAuthTag();
 
-  return Buffer.concat([iv, authTag, encrypted]).toString("base64");
+  return Buffer.concat([iv, authTag, encrypted]).toString("base64url");
 }
 
 export function decrypt<T = unknown>(
@@ -47,7 +47,7 @@ export function decrypt<T = unknown>(
   try {
     const key = getKey(secret);
 
-    const payload = Buffer.from(encryptedText, "base64");
+    const payload = Buffer.from(encryptedText, "base64url");
 
     if (payload.length < IV_LENGTH + AUTH_TAG_LENGTH + 1) {
       throw new Error();

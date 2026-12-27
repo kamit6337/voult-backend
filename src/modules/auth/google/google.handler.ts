@@ -1,7 +1,7 @@
 import generateCryptoString from "@/utils/generateCryptoString.js";
 import { FastifyReply, FastifyRequest } from "fastify";
 import { googleService } from "./google.service.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { GoogleCallbackRequest } from "./google.validation.js";
 import { oauthCookie } from "../oauth/oauth.cookie.js";
 import { env } from "@/config/env.js";

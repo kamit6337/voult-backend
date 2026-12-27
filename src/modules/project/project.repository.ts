@@ -1,4 +1,4 @@
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { ProjectModel } from "./project.model.js";
 import { CreateProjectType, UpdateProjectType } from "./project.types.js";
 import mongoose from "mongoose";

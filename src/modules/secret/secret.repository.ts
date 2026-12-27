@@ -1,11 +1,11 @@
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { SecretModel } from "./secret.model.js";
 import {
   CreateSecretType,
   Secret,
   UpdateSecretRepoType,
 } from "./secret.types.js";
-import { decryptSecretValue } from "@/shared/utils/decryptSecretValue.js";
+import { decryptSecretValue } from "@/utils/decryptSecretValue.js";
 import mongoose from "mongoose";
 import { toSecretResponse } from "./secret.mapper.js";
 import { GetSecretByPaginationResponseType } from "./secret.response.js";

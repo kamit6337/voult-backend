@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import { Secret } from "./secret.types.js";
-import { encrypt } from "@/shared/utils/encrypt.js";
+import { encrypt } from "@/config/encrypt.js";
 import { ProjectModel } from "../project/project.model.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 
 const secretSchema = new mongoose.Schema<Secret>(
   {

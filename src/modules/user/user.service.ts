@@ -1,4 +1,4 @@
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { toUserResponseDto } from "./user.mapper.js";
 import { userRepository } from "./user.repository.js";
 import { UserResponseType } from "./user.response.js";

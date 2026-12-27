@@ -1,6 +1,6 @@
 import { model, Schema } from "mongoose";
 import { User } from "./user.types.js";
-import { hashPassword } from "@/shared/utils/bcrypt.js";
+import { hashPassword } from "@/config/bcrypt.js";
 
 const userSchema = new Schema<User>(
   {
@@ -56,6 +56,16 @@ const userSchema = new Schema<User>(
     deletedAt: {
       type: Date,
       default: null,
+    },
+
+    passwordResetTokenHash: {
+      type: String,
+      select: false,
+    },
+
+    passwordResetExpiresAt: {
+      type: Date,
+      select: false,
     },
   },
   {

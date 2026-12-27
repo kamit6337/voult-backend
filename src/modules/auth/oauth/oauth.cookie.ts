@@ -1,5 +1,5 @@
 import { env } from "@/config/env.js";
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { CookieSerializeOptions } from "@fastify/cookie";
 import { FastifyReply, FastifyRequest } from "fastify";
 

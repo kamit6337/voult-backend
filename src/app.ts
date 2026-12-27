@@ -1,10 +1,7 @@
 import Fastify from "fastify";
 import registerRoutes from "./routes/index.js";
 import registerPlugin from "./plugins/index.js";
-import {
-  validatorCompiler,
-  serializerCompiler,
-} from "@/shared/validation/zod.js";
+import { validatorCompiler, serializerCompiler } from "@/config/zod.js";
 import { env } from "./config/env.js";
 import qs from "qs";
 

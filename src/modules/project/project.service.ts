@@ -1,4 +1,4 @@
-import { AppError } from "@/shared/errors/app-error.js";
+import { AppError } from "@/config/app-error.js";
 import { toProjectResponse } from "./project.mapper.js";
 import { projectRepository } from "./project.repository.js";
 import { CreateProjectType, UpdateProjectType } from "./project.types.js";

@@ -1,4 +1,4 @@
-import { decrypt } from "./encrypt.js";
+import { decrypt } from "../config/encrypt.js";
 
 type HasValue = {
   value: string;
